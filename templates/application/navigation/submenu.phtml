@@ -114,7 +114,7 @@ $items = $ordered;
             <ul class="dropdown-menu">
                 <?php foreach ($item['dropdown'] as $child) { ?>
                     <li>
-                        <a class="dropdown-item<?= str_starts_with($currentPath, $child['url']) ? ' active' : '' ?>"
+                        <a class="dropdown-item <?= str_starts_with($currentPath, $child['url']) ? 'active' : '' ?>"
                             href="<?= htmlspecialchars($child['url']) ?>"
                             title="<?= htmlspecialchars($child['label']) ?>">
                             <?= htmlspecialchars($child['label']) ?>
