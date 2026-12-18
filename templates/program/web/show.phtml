@@ -131,17 +131,26 @@ $view->setTitle($show['title'] . ' | Pořady');
                                         </div>
                                         <div class="col-lg-7">
                                             <div class="post-content">
+                                                <?php
+                                                    try {
+                                                        $date = new DateTime($item['time']);
+                                                    } catch (Exception $exception) {
+                                                        $date = null;
+                                                    }
+                                                ?>
                                                 <h2 class="font-weight-semibold pt-4 pt-lg-0 text-5 line-height-4 mb-2">
                                                     <a href="<?= $view->path('program_show_video_' . $item['show_id'], ['program_url' => $item['url']]) ?>">
                                                         <?= $item['title'] ?>
+                                                        <?php if ($date !== null) { ?>
+                                                            <span class="visually-hidden">, <?= $date->format('j. n. Y, H:i') ?></span>
+                                                        <?php } ?>
                                                     </a>
                                                 </h2>
                                                 <div class="post-meta">
                                                     <span>
                                                         <i class="far fa-calendar-alt"></i>
                                                         <?php
-                                                            try {
-                                                                $date = new DateTime($item['time']);
+                                                            if ($date !== null) {
                                                                 $today = new DateTime();
                                                                 if ($today->format('Y-m-d') === $date->format('Y-m-d')) {
                                                                     echo 'Dnes,';
@@ -157,7 +166,7 @@ $view->setTitle($show['title'] . ' | Pořady');
                                                                 }
                                                                 $timeFormatter = new IntlDateFormatter('cs_CZ', IntlDateFormatter::FULL, IntlDateFormatter::FULL, null, null, ' HH:mm');
                                                                 echo $timeFormatter->format($date);
-                                                            } catch (Exception $e) {
+                                                            } else {
                                                                 echo 'NaN';
                                                             }
                                                         ?>
